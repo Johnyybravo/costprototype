@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>BuildOne · Approvals</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="approvals.css">
+    <link rel="stylesheet" href="polish.css">
+  </head>
+  <body>
+    <div class="app">
+      <div id="sidebar-root"></div>
+      <main class="main approvals-page">
+        <div class="crumb">
+          <a href="index.html">Costs</a>
+          <svg class="crumb-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"></path></svg>
+          <b>Approvals</b>
+        </div>
+
+        <div class="heading approvals-heading">
+          <div class="title-group">
+            <h1>Approval inbox</h1>
+            <span class="ownerlabel">OWNER + ADMIN</span>
+          </div>
+          <span class="inbox-total"><strong id="pendingCount">5</strong> pending</span>
+        </div>
+        <p class="subhead">Review pending cost requests, draft billings, and change orders in one place.</p>
+
+        <section class="approval-summary" aria-label="Pending approvals by type">
+          <article class="panel approval-stat">
+            <span class="approval-stat-icon cost-icon" aria-hidden="true">₱</span>
+            <div><strong id="costCount">1</strong><span>Cost request</span></div>
+          </article>
+          <article class="panel approval-stat">
+            <span class="approval-stat-icon billing-icon" aria-hidden="true">↗</span>
+            <div><strong id="billingCount">2</strong><span>Draft billings</span></div>
+          </article>
+          <article class="panel approval-stat">
+            <span class="approval-stat-icon change-icon" aria-hidden="true">↻</span>
+            <div><strong id="changeCount">2</strong><span>Change orders</span></div>
+          </article>
+        </section>
+
+        <section class="panel approval-inbox" aria-labelledby="queueTitle">
+          <div class="approval-inbox-head">
+            <div>
+              <h2 id="queueTitle">Needs your review</h2>
+              <p>Open a record to review it in its source workflow.</p>
+            </div>
+            <div class="approval-filters">
+              <label>
+                <span class="sr-only">Filter by type</span>
+                <select class="select" id="approvalTypeFilter" aria-label="Filter by type">
+                  <option value="all">All types</option>
+                  <option value="cost">Costs</option>
+                  <option value="billing">Billings</option>
+                  <option value="change">Change orders</option>
+                </select>
+              </label>
+              <label>
+                <span class="sr-only">Filter by work</span>
+                <select class="select" id="approvalWorkFilter" aria-label="Filter by work">
+                  <option value="all">All works</option>
+                  <option>(Internal) BuildOne Live</option>
+                  <option>Villa Lake Residence</option>
+                  <option>Mendoza Residence Build</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <div class="approval-table-wrap">
+            <table class="approval-table">
+              <thead>
+                <tr><th scope="col">Record</th><th scope="col">Work</th><th scope="col">Type</th><th scope="col" class="amount-col">Amount</th><th scope="col">Status</th><th scope="col"><span class="sr-only">Open record</span></th></tr>
+              </thead>
+              <tbody id="approvalRows"></tbody>
+            </table>
+            <div class="approval-empty" id="approvalEmpty" hidden>No pending records match these filters.</div>
+          </div>
+          <p class="approval-footnote">Prototype queue uses sample records. Use the source page to access its existing review controls.</p>
+        </section>
+      </main>
+    </div>
+    <script src="sidebar.js?v=6"></script>
+    <script src="approvals.js"></script>
+  </body>
+</html>

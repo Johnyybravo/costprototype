@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>BuildOne &middot; Contract Overview</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="contract.css">
+    <link rel="stylesheet" href="polish.css">
+  </head>
+  <body>
+    <div class="app">
+      <div id="sidebar-root"></div>
+      <main class="main contract-page">
+        <div class="crumb">
+          <a href="index.html">Costs</a>
+          <svg class="crumb-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"></path></svg>
+          <span>Contract</span>
+          <svg class="crumb-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"></path></svg>
+          <b>Overview</b>
+        </div>
+
+        <div class="heading">
+          <div class="title-group">
+            <h1>Contract</h1>
+            <span class="ownerlabel">OWNER</span>
+          </div>
+          <div class="heading-actions">
+            <div class="roles" role="group" aria-label="View role">
+              <button type="button" class="active" aria-pressed="true">Owner</button>
+              <button type="button" aria-pressed="false">Admin</button>
+              <button type="button" aria-pressed="false">Member</button>
+            </div>
+            <button class="button button-ghost export-button" id="contractExport" type="button" aria-label="Export report">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0L7 8m5-5 5 5M4 15v5h16v-5"></path></svg>
+              <span>Export</span>
+            </button>
+          </div>
+        </div>
+        <p class="subhead">Commercial register owned by Costs &mdash; base contract, change orders (VOs / rework), margins and receivables.<span class="contract-revenue"><span>Contract revenue</span><strong id="contractRevenueValue">&#8369;24.2M</strong></span></p>
+        <p class="data-snapshot-note">Sample data snapshot &middot; Dec 14, 2026, 9:19 PM</p>
+
+        <div class="contract-toolbar">
+          <div class="contract-work-filter">
+            <span>Work:</span>
+            <select class="select" id="workFilter" aria-label="Filter by work">
+              <option value="all">All works</option>
+              <option>(Internal) BuildOne Live</option>
+              <option>Build One Dev</option>
+              <option>Villa Lake Residence</option>
+              <option>Mendoza Residence Build</option>
+              <option>Monthly Site Maintenance</option>
+              <option>Client &amp; IT Support Desk</option>
+              <option>Marketing &ndash; Contents &amp; Presentations</option>
+              <option>Taytay Warehouse Fit-out</option>
+            </select>
+          </div>
+          <button class="button button-ghost sensitive-toggle" id="revealProfitability" type="button" aria-pressed="false" aria-label="Show sensitive margins" title="Show sensitive margins">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.2-6 9.5-6 9.5 6 9.5 6-3.2 6-9.5 6-9.5-6-9.5-6z"></path><circle cx="12" cy="12" r="2.5"></circle><path class="eye-slash" d="m3 3 18 18"></path></svg>
+            <span>Margins</span>
+          </button>
+          <div class="contract-actions">
+            <button class="button button-ghost contract-action" id="changeOrderJump" type="button">
+              <span aria-hidden="true">+</span> Change order
+            </button>
+            <button class="button contract-primary" id="newBilling" type="button">
+              <span aria-hidden="true">+</span> New billing
+            </button>
+          </div>
+        </div>
+
+        <section class="panel contract-summary" aria-label="Contract financial summary">
+          <article class="contract-summary-card">
+            <div class="contract-summary-head">
+              <div>
+                <div class="eyebrow">CONTRACT</div>
+                <h2>Contract price vs cost</h2>
+              </div>
+              <span class="source-tag">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5 9.5 6.5M5 10.8l-1.1 1.1a2.1 2.1 0 0 1-3-3L4.1 5.7a2.1 2.1 0 0 1 3 0M11 5.2l1.1-1.1a2.1 2.1 0 0 1 3 3l-3.2 3.2a2.1 2.1 0 0 1-3 0"></path></svg>
+                Costs &middot; Commercial
+              </span>
+            </div>
+            <dl class="contract-summary-values">
+              <div><dt>Contract cost</dt><dd class="masked-value" data-masked-value data-hidden-value="&#8369; &bull;&bull;&bull;&bull;&bull;&bull;" aria-label="Sensitive financial value hidden">&#8369; &bull;&bull;&bull;&bull;&bull;&bull;</dd></div>
+            </dl>
+            <div class="contract-gross-profit">
+              <span>Gross profit</span>
+              <strong class="masked-value" data-masked-value data-hidden-value="&#8369; &bull;&bull;&bull;&bull;&bull;&bull;" aria-label="Sensitive financial value hidden">&#8369; &bull;&bull;&bull;&bull;&bull;&bull;</strong>
+            </div>
+            <div class="contract-micro-metrics">
+              <span>Cost <b class="masked-value" data-masked-value data-hidden-value="&bull;&bull;&bull;&bull;&bull;&bull;" aria-label="Sensitive financial value hidden">&bull;&bull;&bull;&bull;&bull;&bull;</b></span>
+              <span>Margin <b class="masked-value" data-masked-value data-hidden-value="&bull;&bull;&bull;&bull;&bull;&bull;" aria-label="Sensitive financial value hidden">&bull;&bull;&bull;&bull;&bull;&bull;</b></span>
+              <span>ROI <b class="masked-value" data-masked-value data-hidden-value="&bull;&bull;&bull;&bull;&bull;&bull;" aria-label="Sensitive financial value hidden">&bull;&bull;&bull;&bull;&bull;&bull;</b></span>
+            </div>
+          </article>
+
+          <article class="contract-summary-card">
+            <div class="contract-summary-head">
+              <div>
+                <div class="eyebrow">BUDGET</div>
+                <h2>Planned in spaces</h2>
+              </div>
+              <span class="source-tag">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5 9.5 6.5M5 10.8l-1.1 1.1a2.1 2.1 0 0 1-3-3L4.1 5.7a2.1 2.1 0 0 1 3 0M11 5.2l1.1-1.1a2.1 2.1 0 0 1 3 3l-3.2 3.2a2.1 2.1 0 0 1-3 0"></path></svg>
+                Tasks + VOs
+              </span>
+            </div>
+            <dl class="contract-summary-values">
+              <div><dt>Budgeted cost</dt><dd id="totalBudgetValue">&#8369;19.8M</dd></div>
+            </dl>
+            <div class="contract-gross-profit">
+              <span>Gross profit</span>
+              <strong class="masked-value" data-masked-value data-hidden-value="&#8369; &bull;&bull;&bull;&bull;&bull;&bull;" aria-label="Sensitive financial value hidden">&#8369; &bull;&bull;&bull;&bull;&bull;&bull;</strong>
+            </div>
+            <div class="contract-micro-metrics">
+              <span>Cost <b class="masked-value" data-masked-value data-hidden-value="&bull;&bull;&bull;&bull;&bull;&bull;" aria-label="Sensitive financial value hidden">&bull;&bull;&bull;&bull;&bull;&bull;</b></span>
+              <span>Margin <b class="masked-value" data-masked-value data-hidden-value="&bull;&bull;&bull;&bull;&bull;&bull;" aria-label="Sensitive financial value hidden">&bull;&bull;&bull;&bull;&bull;&bull;</b></span>
+              <span>ROI <b class="masked-value" data-masked-value data-hidden-value="&bull;&bull;&bull;&bull;&bull;&bull;" aria-label="Sensitive financial value hidden">&bull;&bull;&bull;&bull;&bull;&bull;</b></span>
+            </div>
+          </article>
+
+          <article class="contract-summary-card">
+            <div class="contract-summary-head">
+              <div>
+                <div class="eyebrow">ACTUAL</div>
+                <h2>Projected at completion</h2>
+              </div>
+              <span class="source-tag">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5 9.5 6.5M5 10.8l-1.1 1.1a2.1 2.1 0 0 1-3-3L4.1 5.7a2.1 2.1 0 0 1 3 0M11 5.2l1.1-1.1a2.1 2.1 0 0 1 3 3l-3.2 3.2a2.1 2.1 0 0 1-3 0"></path></svg>
+                Paid + Committed
+              </span>
+            </div>
+            <dl class="contract-summary-values">
+              <div><dt>Projected cost (FPF)</dt><dd>&#8369;16.3M</dd></div>
+            </dl>
+            <div class="contract-gross-profit">
+              <span>Gross profit</span>
+              <strong class="masked-value" data-masked-value data-hidden-value="&#8369; &bull;&bull;&bull;&bull;&bull;&bull;" aria-label="Sensitive financial value hidden">&#8369; &bull;&bull;&bull;&bull;&bull;&bull;</strong>
+            </div>
+            <div class="contract-micro-metrics">
+              <span>Cost <b class="masked-value" data-masked-value data-hidden-value="&bull;&bull;&bull;&bull;&bull;&bull;" aria-label="Sensitive financial value hidden">&bull;&bull;&bull;&bull;&bull;&bull;</b></span>
+              <span>Margin <b class="masked-value" data-masked-value data-hidden-value="&bull;&bull;&bull;&bull;&bull;&bull;" aria-label="Sensitive financial value hidden">&bull;&bull;&bull;&bull;&bull;&bull;</b></span>
+              <span>ROI <b class="masked-value" data-masked-value data-hidden-value="&bull;&bull;&bull;&bull;&bull;&bull;" aria-label="Sensitive financial value hidden">&bull;&bull;&bull;&bull;&bull;&bull;</b></span>
+            </div>
+          </article>
+        </section>
+
+        <section class="panel contract-chart-panel">
+          <div class="contract-chart-heading">
+            <div>
+              <div class="eyebrow">CONTRACT VS BUDGET VS ACTUAL</div>
+              <h2>Compare cost levels per work.</h2>
+            </div>
+            <div class="contract-chart-summary" id="contractChartSummary" aria-label="Chart summary"></div>
+          </div>
+          <div class="contract-chart-legend" aria-label="Chart legend">
+            <span><i class="legend-budget"></i>Budget</span>
+            <span><i class="legend-projected"></i>Projected cost</span>
+            <span><i class="legend-contract"></i>Contract price</span>
+          </div>
+          <div class="contract-chart-scroll">
+            <svg class="contract-chart" id="contractChart" role="img" aria-labelledby="contractChartTitle contractChartDesc"></svg>
+            <p class="empty-state" id="chartEmpty" hidden>No contract comparison is available for this work.</p>
+          </div>
+        </section>
+
+        <section class="panel contract-register">
+          <div class="panelhead contract-register-heading">
+            <div>
+              <h2>Contracts</h2>
+              <div class="muted" id="contractCount">3 works</div>
+            </div>
+            <div class="contract-view-toggle" role="group" aria-label="Contract display">
+              <button type="button" class="active" data-contract-view="table" aria-pressed="true">Table</button>
+              <button type="button" data-contract-view="cards" aria-pressed="false">Cards</button>
+            </div>
+          </div>
+
+          <div class="contract-table-scroll" id="contractTableView">
+            <table class="table contract-table" aria-label="Contracts">
+              <thead>
+                <tr>
+                  <th scope="col">Work</th>
+                  <th scope="col" class="numeric">Revised contract</th>
+                  <th scope="col" class="numeric">Over declared cost</th>
+                  <th scope="col" class="numeric">Contract cost</th>
+                  <th scope="col" class="numeric">Budget</th>
+                  <th scope="col" class="numeric">Projected</th>
+                  <th scope="col" class="numeric">Billed (Net)</th>
+                  <th scope="col" class="numeric">Collectibles</th>
+                  <th scope="col" class="numeric">Retention</th>
+                  <th scope="col" class="numeric">Unbilled contract</th>
+                  <th scope="col">Status</th>
+                </tr>
+              </thead>
+              <tbody id="contractRows"></tbody>
+              <tfoot id="contractTotals"></tfoot>
+            </table>
+          </div>
+          <div class="contract-cards" id="contractCards" hidden></div>
+        </section>
+
+        <section class="panel change-orders" id="changeOrders">
+          <div class="panelhead contract-register-heading">
+            <div>
+              <h2>Change Orders (VO &amp; Rework)</h2>
+              <div class="muted" id="changeOrderCount">5 change orders</div>
+            </div>
+            <button class="button button-ghost contract-action" id="recordChangeOrder" type="button">
+              <span aria-hidden="true">+</span> Record change order
+            </button>
+          </div>
+          <div class="change-order-filters" aria-label="Filter change-order history">
+            <label for="changeOrderWorkFilter">Work
+              <select class="select" id="changeOrderWorkFilter">
+                <option value="all">All works</option>
+              </select>
+            </label>
+            <label for="changeOrderStatusFilter">Status
+              <select class="select" id="changeOrderStatusFilter">
+                <option value="all">All statuses</option>
+                <option value="Requested">Requested</option>
+                <option value="Reviewed">Reviewed</option>
+                <option value="Approved">Approved</option>
+                <option value="Rejected">Rejected</option>
+              </select>
+            </label>
+            <button class="button button-ghost change-order-clear" id="clearChangeOrderFilters" type="button">Clear filters</button>
+          </div>
+          <div class="change-order-pending" id="pendingChanges" aria-live="polite">
+            <div>
+              <strong id="pendingChangesLabel">Pending changes</strong>
+              <small>Requested and reviewed Billable VOs are excluded from official contract value.</small>
+            </div>
+            <strong id="pendingChangeAmount">&#8369;500,000</strong>
+          </div>
+          <div class="contract-table-scroll">
+            <table class="table change-order-table" aria-label="Change orders and rework">
+              <thead>
+                <tr>
+                  <th scope="col">ID</th>
+                  <th scope="col">Work</th>
+                  <th scope="col">Type</th>
+                  <th scope="col" class="numeric">Amount</th>
+                  <th scope="col">Status &amp; next step</th>
+                  <th scope="col">Date</th>
+                </tr>
+              </thead>
+              <tbody id="changeOrderRows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <dialog class="change-order-dialog" id="changeOrderDialog" aria-labelledby="changeOrderDialogTitle" aria-describedby="changeOrderDialogDescription">
+          <form id="changeOrderForm">
+            <div class="change-order-dialog-heading">
+              <div>
+                <h2 id="changeOrderDialogTitle">New change order</h2>
+                <p class="muted" id="changeOrderDialogDescription">Review the proposed contract, budget, and margin before submitting.</p>
+              </div>
+              <button class="change-order-close" type="button" id="closeChangeOrder" aria-label="Close change order form">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+              </button>
+            </div>
+            <div class="change-order-form-grid">
+              <label class="change-order-field">
+                <span>Work</span>
+                <select class="select" id="changeOrderWork" name="work" required></select>
+              </label>
+              <label class="change-order-field">
+                <span>Type</span>
+                <select class="select" id="changeOrderType" name="type" required>
+                  <option value="Billable VO">Billable VO</option>
+                  <option value="Internal rework">Internal rework</option>
+                </select>
+              </label>
+              <label class="change-order-field change-order-reason">
+                <span>Reason</span>
+                <textarea id="changeOrderReason" name="reason" rows="3" maxlength="300" required placeholder="Describe the requested work or rework"></textarea>
+              </label>
+              <label class="change-order-field">
+                <span>Requested amount</span>
+                <span class="change-order-money-input">
+                  <span aria-hidden="true">₱</span>
+                  <input id="changeOrderAmount" name="requestedAmount" type="number" min="0" step="1" inputmode="numeric" required>
+                </span>
+                <small id="changeOrderAmountHint">Billable VO amount added to contract value if approved.</small>
+              </label>
+              <label class="change-order-field">
+                <span>Estimated cost</span>
+                <span class="change-order-money-input">
+                  <span aria-hidden="true">₱</span>
+                  <input id="changeOrderCost" name="estimatedCost" type="number" min="0" step="1" inputmode="numeric" required>
+                </span>
+              </label>
+              <label class="change-order-field">
+                <span>Schedule impact (days)</span>
+                <input class="change-order-number-input" id="changeOrderSchedule" name="scheduleImpact" type="number" min="-365" max="365" step="1" value="0" required>
+                <small>Positive days add time; negative days reduce time.</small>
+              </label>
+            </div>
+            <section class="change-order-preview" aria-labelledby="changeOrderPreviewTitle" aria-live="polite">
+              <div class="change-order-preview-heading">
+                <h3 id="changeOrderPreviewTitle">Before / after preview</h3>
+                <span>Scenario if approved</span>
+              </div>
+              <p class="change-order-preview-pending">Pending; not included in the official contract value.</p>
+              <div class="change-order-preview-grid">
+                <div>
+                  <h4>Current approved</h4>
+                  <dl>
+                    <div><dt>Contract value</dt><dd id="previewBeforeContract">—</dd></div>
+                    <div><dt>Budget</dt><dd id="previewBeforeBudget">—</dd></div>
+                    <div><dt>Margin</dt><dd id="previewBeforeMargin">—</dd></div>
+                  </dl>
+                </div>
+                <div>
+                  <h4>After approval</h4>
+                  <dl>
+                    <div><dt>Contract value</dt><dd id="previewAfterContract">—</dd></div>
+                    <div><dt>Budget</dt><dd id="previewAfterBudget">—</dd></div>
+                    <div><dt>Margin</dt><dd id="previewAfterMargin">—</dd></div>
+                  </dl>
+                </div>
+              </div>
+            </section>
+            <div class="change-order-dialog-actions">
+              <button class="button button-ghost" type="button" id="cancelChangeOrder">Cancel</button>
+              <button class="button contract-primary" type="submit">Submit for review</button>
+            </div>
+          </form>
+        </dialog>
+
+        <p class="contract-footnote"><strong>Revised contract</strong> = Base contract + Approved Client VOs. <strong>Billable VOs</strong> increase both Contract &amp; Budget; <strong>Internal Rework</strong> adds cost to Forecast with &#8369;0 contract revenue. <strong>Retention</strong> is tracked separately until closeout release.</p>
+
+        <section class="panel selected-contract" aria-labelledby="selectedContractTitle">
+          <div class="selected-contract-heading">
+            <div>
+              <div class="eyebrow">SELECTED WORK</div>
+              <h2 id="selectedContractTitle">Villa Lake Residence</h2>
+            </div>
+            <span class="status-tag is-on-budget" id="selectedContractStatus">On Budget</span>
+          </div>
+          <dl class="selected-contract-metrics" id="selectedContractMetrics"></dl>
+        </section>
+      </main>
+    </div>
+
+    <button class="issues" type="button" aria-label="Report an issue (Alt+Shift+B)" title="Report an issue (Alt+Shift+B)" onclick="toast('Report an issue')">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5z"></path></svg>
+    </button>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="sidebar.js?v=6"></script>
+    <script src="contract.js"></script>
+    <script src="table-enhancements.js"></script>
+  </body>
+</html>

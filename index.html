@@ -1,0 +1,385 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>BuildOne &middot; Costs Overview</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="polish.css">
+  </head>
+  <body>
+    <div class="app">
+      <div id="sidebar-root"></div>
+    <main class="main">
+      <div class="crumb">Costs <svg class="crumb-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"></path></svg> <b>Overview</b>
+    </div>
+    <div class="heading">
+      <div class="title-group">
+        <h1>Overview</h1>
+        <span class="pill">On Budget</span>
+      </div>
+      <div class="heading-actions">
+        <div class="roles" role="group" aria-label="View role">
+          <button type="button" class="active" aria-pressed="true">Owner</button>
+          <button type="button" aria-pressed="false">Admin</button>
+          <button type="button" aria-pressed="false">Member</button>
+        </div>
+        <button class="button button-ghost export-button" type="button" aria-label="Export report" onclick="toast('Report exported')">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0L7 8m5-5 5 5M4 15v5h16v-5"></path></svg>
+          <span>Export</span>
+        </button>
+      </div>
+    </div>
+    <p class="subhead">8 works &middot; &#8369;35.7M budget</p>
+    <div class="toolbar">
+      <div class="filter-field datebox">
+        <span class="filter-label" id="dateFilterLabel">Date</span>
+        <div class="date" aria-labelledby="dateFilterLabel">
+          <button id="prev" type="button" aria-label="Previous month">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
+          </button>
+          <span id="dateText">Oct 1 &ndash; 31, 2026</span>
+          <button id="next" type="button" aria-label="Next month">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+          </button>
+        </div>
+      </div>
+      <div class="filter-field">
+        <label class="filter-label" for="workFilter">Work</label>
+        <select class="select" id="workFilter">
+          <option>All works</option>
+          <option>Villa Lake Residence</option>
+          <option>Mendoza Residence Build</option>
+          <option>Taytay Warehouse Fit-out</option>
+        </select>
+      </div>
+      <div class="filter-field">
+        <label class="filter-label" for="expenditureFilter">Expenditure</label>
+        <select class="select" id="expenditureFilter">
+          <option>All expenditures</option>
+          <option>Materials</option>
+          <option>Labor</option>
+          <option>Subcontract</option>
+        </select>
+      </div>
+      <div class="filter-field">
+        <label class="filter-label" for="widgetFilter">Widget</label>
+        <select class="select" id="widgetFilter">
+          <option>All widgets</option>
+          <option>Budget vs Actual</option>
+          <option>Cost by Work</option>
+          <option>Cost by Category</option>
+        </select>
+      </div>
+    </div>
+    <div class="sync">Sample data snapshot &middot; <b>Dec 14, 2026, 9:19 PM</b> &nbsp; <span style="float:right">Period spend &#8369;0 &middot; 0 entries</span>
+  </div>
+  <section class="cards">
+    <article class="metriccard">
+      <div class="m-top">
+        <span class="metric-label">
+          <svg class="metric-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"></path><path d="M14 3v5h5M10 12h5M10 16h5"></path></svg>
+          Contract Value
+        </span>
+        <span class="ownerlabel">OWNER</span>
+    </div>
+    <div class="value">&#8369;24.2M</div>
+    <div class="detail">Projected GP &#8369; &#8226;&#8226;&#8226;&#8226;&#8226;&#8226; &middot; ROI &#8369; &#8226;&#8226;&#8226;&#8226;&#8226;&#8226;</div>
+  </article>
+  <article class="metriccard metric-primary">
+    <div class="m-top">
+      <span class="metric-label">
+        <svg class="metric-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"></rect><path d="M16 13h5M7 6V4h10v2M7 11h4"></path></svg>
+        Total Budget
+      </span>
+    </div>
+    <div class="value">&#8369;35.7M</div>
+    <div class="detail">Space cost controls</div>
+  </article>
+  <article class="metriccard">
+    <div class="m-top">
+      <span class="metric-label">
+        <svg class="metric-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+        Total Cost to Date
+      </span>
+    </div>
+    <div class="value">&#8369;22.8M</div>
+    <div class="detail">Actual &#8369;6.7M + committed &#8369;16.0M &middot; 64% used</div>
+    <div class="metric-progress" role="progressbar" aria-label="Budget used" aria-valuemin="0" aria-valuemax="100" aria-valuenow="64">
+      <span style="width:64%"></span>
+    </div>
+  </article>
+  <article class="metriccard">
+    <div class="m-top">
+      <span class="metric-label">
+        <svg class="metric-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l5-5 4 3 7-8"></path><path d="M15 7h5v5"></path></svg>
+        Projected Cost to Complete
+      </span>
+    </div>
+    <div class="value">&#8369;8.2M</div>
+    <div class="detail">Forecast &middot; remaining budget &#8369;12.9M</div>
+  </article>
+  <article class="metriccard">
+    <div class="m-top">
+      <span class="metric-label">
+        <svg class="metric-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16"></path><path d="M7 15l4-4 3 2 5-6"></path></svg>
+        Projected Cost
+      </span>
+    </div>
+    <div class="value">&#8369;31.0M</div>
+    <div class="detail">Cost to date + cost to complete &middot; 87% of budget</div>
+    <div class="metric-progress" role="progressbar" aria-label="Projected budget used" aria-valuemin="0" aria-valuemax="100" aria-valuenow="87">
+      <span style="width:87%"></span>
+    </div>
+  </article>
+  <article class="metriccard">
+    <div class="m-top">
+      <span class="metric-label">
+        <svg class="metric-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8 15l8-6M8 9h.01M16 15h.01"></path></svg>
+        Variance
+      </span>
+    </div>
+    <div class="value variance-positive">+&#8369;4.7M</div>
+    <div class="detail">Budget &minus; projected cost &middot; +13.2%</div>
+  </article>
+</section>
+<section class="panel overview-alerts" aria-labelledby="overviewAlertsTitle">
+  <div class="overview-alerts-heading">
+    <div>
+      <h2 id="overviewAlertsTitle">Needs attention</h2>
+      <p>Works and change orders that need a follow-up.</p>
+    </div>
+    <span id="overviewAlertCount">2 need attention</span>
+  </div>
+  <div class="overview-alert-list">
+    <article class="overview-alert is-over" data-alert-id="mendoza">
+      <span class="overview-alert-label">OVER BUDGET</span>
+      <strong>Mendoza Residence Build is projected at 110% of budget</strong>
+      <span>Projected ₱6.0M vs ₱5.5M budget · estimated ₱522K overage</span>
+      <div class="overview-alert-actions"><a href="budget.html?work=Mendoza%20Residence%20Build#budgetRegisterTitle">View work <span aria-hidden="true">→</span></a><button type="button" data-alert-action="review">Mark as reviewed</button><button type="button" data-alert-action="dismiss">Dismiss</button></div>
+    </article>
+    <article class="overview-alert is-pending" data-alert-id="change-orders">
+      <span class="overview-alert-label">PENDING REVIEW</span>
+      <strong>2 change orders need action</strong>
+      <span>₱500,000 in pending Billable VOs; 1 internal rework is also awaiting review</span>
+      <div class="overview-alert-actions"><a href="contract.html#changeOrders">Review change orders <span aria-hidden="true">→</span></a><button type="button" data-alert-action="review">Mark as reviewed</button><button type="button" data-alert-action="dismiss">Dismiss</button></div>
+    </article>
+  </div>
+</section>
+<section class="insights" aria-labelledby="insightsTitle">
+  <div class="insights-heading">
+    <div class="insights-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M8.5 14.5a6 6 0 1 1 7 0c-.8.6-1.3 1.4-1.5 2.5h-4c-.2-1.1-.7-1.9-1.5-2.5Z"></path></svg>
+    </div>
+    <h2 id="insightsTitle">AI insights</h2>
+    <button class="button insights-button" id="generateInsights" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"></path><path d="M5.6 9a7 7 0 0 1 11.6-2L20 12M4 12l2.8 5a7 7 0 0 0 11.6-2"></path></svg>
+      Generate insights
+    </button>
+  </div>
+  <div class="insight-result" id="aiInsightResult" hidden aria-live="polite"></div>
+  <details class="insights-details" open>
+    <summary>
+      <span>About AI insights</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg>
+    </summary>
+    <p> This AI insight gives a quick, simplified summary of the overview dashboard’s key data and insights. </p>
+  </details>
+</section>
+<section class="panel budget-panel">
+  <div class="budget-heading">
+    <div>
+      <div class="eyebrow">BUDGET VS ACTUAL</div>
+      <h2>Spend against plan, by month.</h2>
+    </div>
+    <div class="chart-legend" aria-label="Chart legend">
+      <span class="legend-item"><i class="legend-dot budget-dot"></i>Monthly plan</span>
+      <span class="legend-item"><i class="legend-dot actual-dot"></i>Actual</span>
+      <span class="legend-item"><i class="legend-dot forecast-dot"></i>Forecast</span>
+    </div>
+  </div>
+  <div class="chartsummary">
+    <div>
+      <span>BUDGET TO DATE</span>
+      <b>&#8369;20.7M</b>
+    </div>
+    <div>
+      <span>ACTUAL TO DATE</span>
+      <b>&#8369;6.7M</b>
+    </div>
+    <div>
+      <span>VARIANCE %</span>
+      <b>+67.4%</b>
+    </div>
+  </div>
+  <div class="chartscroll">
+    <div class="graph">
+      <div class="ticks">
+        <span>3M</span>
+        <span>2M</span>
+        <span>1M</span>
+        <span>0</span>
+      </div>
+      <div class="months" id="months">
+      </div>
+      <div class="forecast-marker">
+        <span>Forecast
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11m-4-4 4 4-4 4"></path></svg>
+        </span>
+      </div>
+    </div>
+    <div class="monthnames">
+      <span>Jan</span>
+      <span>Feb</span>
+      <span>Mar</span>
+      <span>Apr</span>
+      <span>May</span>
+      <span>Jun</span>
+      <span>Jul</span>
+      <span>Aug</span>
+      <span>Sep</span>
+      <span>Oct</span>
+      <span>Nov</span>
+      <span>Dec</span>
+    </div>
+  </div>
+</section>
+<div class="lower">
+  <section class="panel">
+    <div class="panelhead sectiontitle">
+      <div>
+        <h2>Cost by Work</h2>
+        <div class="muted">Budget, actual and variance.</div>
+      </div>
+      <button class="alllink" type="button" onclick="toast('Showing all work')">
+        View all
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg>
+      </button>
+    </div>
+    <div class="tablewrap">
+      <table class="table overview-work-table">
+        <thead>
+          <tr>
+            <th scope="col">Work</th>
+            <th scope="col" class="numeric">Budget</th>
+            <th scope="col" class="numeric">Actual</th>
+            <th scope="col" class="numeric">Cost to date</th>
+            <th scope="col" class="numeric">Variance</th>
+          </tr>
+        </thead>
+        <tbody id="workrows">
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <div>
+    <section class="panel">
+      <div class="panelhead">
+        <div>
+          <h2>Cost by Category</h2>
+          <div class="muted">Where the money went.</div>
+        </div>
+      </div>
+      <div class="categorytotal" role="img" aria-label="Actual cost by category: Materials 54 percent, Labor 46 percent. Total actual spend 6.7 million pesos.">&#8369;6.7M <small class="muted">Actual</small>
+    </div>
+    <div id="catrows">
+    </div>
+    <div class="catrow">
+      <div class="cathead">
+        <span>Grand total</span>
+        <span>&#8369;6.7M</span>
+      </div>
+    </div>
+  </section>
+  <section class="panel">
+    <h2>Cost Status</h2>
+    <div class="muted">Projected at completion.</div>
+    <div class="statusgrid">
+      <div class="statusbox">
+        <b>5</b>
+        <span>On Budget</span>
+        <small>Projected below 90% of budget</small>
+      </div>
+      <div class="statusbox">
+        <b>2</b>
+        <span>Near Budget</span>
+        <small>90&ndash;100% of budget</small>
+      </div>
+      <div class="statusbox">
+        <b>1</b>
+        <span>Over Budget</span>
+        <small>Projected cost exceeds budget</small>
+      </div>
+    </div>
+    <div class="muted" style="margin-bottom:4px">By work</div>
+    <div id="statusrows">
+    </div>
+  </section>
+</div>
+</div>
+</main>
+</div>
+<button class="issues" type="button" aria-label="Report an issue (Alt+Shift+B)" title="Report an issue (Alt+Shift+B)" onclick="toast('Report an issue')">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5z"></path></svg>
+</button>
+<div class="toast" id="toast">
+</div>
+<script>
+const works=[['(Internal) BuildOne Live','Internal cost centre','&#8369;12.2M','&#8369;3.3M',70,'+&#8369;926K'],['Build One Dev','Internal cost centre','&#8369;450K','&#8369;13.5K',48,'+&#8369;63K'],['Villa Lake Residence','Alcantara Residences','&#8369;8.8M','&#8369;200.5K',63,'+&#8369;1.2M'],['Mendoza Residence Build','Sta. Ana Family','&#8369;5.5M','&#8369;1.1M',74,'(&#8369;522K)'],['Monthly Site Maintenance','Internal cost centre','&#8369;2.7M','&#8369;303.5K',50,'+&#8369;121K'],['Client & IT Support Desk','Internal cost centre','&#8369;350K','&#8369;150K',80,'+&#8369;64.5K'],['Marketing \u2013 Contents & Presentations','Internal cost centre','&#8369;200K','&#8369;61K',81,'+&#8369;26K'],['Taytay Warehouse Fit-out','Alta Land Logistics','&#8369;5.6M','&#8369;1.6M',49,'+&#8369;2.8M']];
+
+document.getElementById('workrows').innerHTML=works.map(w=>`<tr><td><span class="work">${w[0]}</span><span class="secondary">${w[1]}</span></td><td>${w[2]}</td><td>${w[3]}</td><td><div class="barline"><i style="width:${w[4]}%"></i></div><span class="secondary">${w[4]}% used</span></td><td class="variance ${w[5].includes('(')?'neg':''}">${w[5]}</td></tr>`).join('')+`<tr class="totalrow"><td>Grand total</td><td>&#8369;35.7M</td><td>&#8369;6.7M</td><td>64% used</td><td>+&#8369;4.7M</td></tr>`;
+
+const cats=[['Materials','\u20b13.6M','54% of spend','\u20b119.0M',54],['Labor','\u20b13.1M','46% of spend','\u20b116.7M',46]];
+document.getElementById('catrows').innerHTML=cats.map(c=>`<button class="catrow" type="button" onclick="toast('${c[0]} costs \u00b7 ${c[1]} actual')"><span class="cathead"><span>${c[0]}</span><span>${c[1]}</span></span><span class="catinfo"><span>${c[2]}</span><span>of ${c[3]}</span></span><span class="catbar"><i style="width:${c[4]}%"></i></span><span class="category-chevron" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"></path></svg></span></button>`).join('');
+
+const status=[['Mendoza Residence Build',110],['Monthly Site Maintenance',96],['(Internal) BuildOne Live',92],['Marketing \u2013 Contents & Presentations',87],['Villa Lake Residence',86],['Build One Dev',86],['Client & IT Support Desk',82],['Taytay Warehouse Fit-out',49]];
+document.getElementById('statusrows').innerHTML=status.map(s=>`<div class="workstatus"><span>${s[0]}</span><b class="${s[1]>=90?'warn':''}"><span>${s[1]}%</span> <small>proj.</small></b></div>`).join('');
+
+const months=document.getElementById('months'),peso=String.fromCharCode(8369),budget=[1.4,1.75,2.12,2.12,2.5,2.5,2.5,2.85,2.85,2.85,2.85,2.85],actual=[.48,.55,.68,.66,.82,.82,.82,.94,1,0,0,0],forecast=[0,0,0,0,0,0,0,0,0,2.55,2.72,2.8],labels=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+months.innerHTML=labels.map((m,i)=>{const isForecast=i>=9,value=isForecast?forecast[i]:actual[i],height=Math.min(100,value/3*100),target=Math.min(100,budget[i]/3*100),state=value>budget[i]?'over':value>=budget[i]*.95?'near':'healthy';
+const detail=`${m} 2026\n${isForecast?'Forecast':'Actual'}: ${peso}${value.toFixed(2)}M\nPlan: ${peso}${budget[i].toFixed(2)}M`;
+return `<div class="month ${isForecast?'is-forecast':''}" tabindex="0" aria-label="${detail.replaceAll('\n',', ')}" data-tip="${detail}"><span class="plan-marker" style="bottom:${target}%" aria-hidden="true"></span><span class="monthly-bar ${state} ${isForecast?'forecast-bar':''}" style="height:${height}%" aria-hidden="true"></span></div>`}).join('');
+
+const insightsButton=document.getElementById('generateInsights'),insightResult=document.getElementById('aiInsightResult');
+insightsButton.addEventListener('click',()=>{
+  insightsButton.disabled=true;
+  insightsButton.setAttribute('aria-busy','true');
+  insightResult.hidden=false;
+  insightResult.innerHTML='<div class="insight-loading" role="status"><span class="insight-spinner" aria-hidden="true"></span><span>Reviewing spend, commitments, and work forecasts<span class="insight-loading-dots" aria-hidden="true">…</span></span></div>';
+  window.setTimeout(()=>{
+    insightResult.innerHTML='<div class="insight-result-label"><span class="insight-result-mark" aria-hidden="true">✓</span>Sample AI insight · Overview data</div><p>Projected cost is ₱31.0M, or 87% of the ₱35.7M budget, leaving ₱4.7M in headroom; ₱22.8M is spent or committed so far. Mendoza Residence Build is the main watch item at 110% projected, while materials make up 54% of actual spend—review its remaining commitments at the next forecast update.</p>';
+    insightsButton.disabled=false;
+    insightsButton.removeAttribute('aria-busy');
+  },1400);
+});
+
+const date=new Date(2026,9,1);
+document.querySelector('.overview-alert-list').addEventListener('click',(event)=>{
+  const button=event.target.closest('[data-alert-action]');
+  if(!button)return;
+  const card=button.closest('.overview-alert');
+  if(button.dataset.alertAction==='dismiss')card.remove();
+  else{
+    card.classList.add('is-reviewed');
+    card.querySelector('.overview-alert-label').textContent='REVIEWED';
+    card.querySelectorAll('[data-alert-action]').forEach((action)=>action.remove());
+  }
+  const remaining=document.querySelectorAll('.overview-alert:not(.is-reviewed)').length;
+  document.getElementById('overviewAlertCount').textContent=remaining===0?'All caught up':`${remaining} need attention`;
+  if(!document.querySelector('.overview-alert'))document.querySelector('.overview-alert-list').innerHTML='<p class="overview-alert-empty">No active alerts.</p>';
+});
+function updateDate(){document.getElementById('dateText').textContent=`${date.toLocaleString('en-US',{month:'short'})} 1 \u2013 ${new Date(date.getFullYear(),date.getMonth()+1,0).getDate()}, ${date.getFullYear()}`}document.getElementById('prev').onclick=()=>{date.setMonth(date.getMonth()-1);
+updateDate()};
+document.getElementById('next').onclick=()=>{date.setMonth(date.getMonth()+1);
+updateDate()};
+document.querySelectorAll('.roles button').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('.roles button').forEach(role=>{const selected=role===button;
+role.classList.toggle('active',selected);
+role.setAttribute('aria-pressed',String(selected))})}));
+function toast(t){const e=document.getElementById('toast');
+e.textContent=t;
+e.style.display='block';
+clearTimeout(window.tt);
+window.tt=setTimeout(()=>e.style.display='none',2000)}
+</script><script src="sidebar.js?v=6"></script><script src="table-enhancements.js"></script>
+</body>
+</html>

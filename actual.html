@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>BuildOne &middot; Actual</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="actual.css">
+    <link rel="stylesheet" href="polish.css">
+  </head>
+  <body>
+    <div class="app">
+      <div id="sidebar-root"></div>
+      <main class="main actual-page">
+        <div class="crumb">
+          <a href="index.html">Costs</a>
+          <svg class="crumb-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"></path></svg>
+          <span>Control</span>
+          <svg class="crumb-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"></path></svg>
+          <b>Actual</b>
+        </div>
+
+        <div class="heading">
+          <div class="title-group">
+            <h1>Actual</h1>
+            <span class="ownerlabel">OWNER + ADMIN</span>
+          </div>
+          <div class="heading-actions">
+            <div class="roles" role="group" aria-label="View role">
+              <button type="button" class="active" aria-pressed="true">Owner</button>
+              <button type="button" aria-pressed="false">Admin</button>
+              <button type="button" aria-pressed="false">Member</button>
+            </div>
+            <button class="button button-ghost export-button" id="actualExport" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0L7 8m5-5 5 5M4 15v5h16v-5"></path></svg>
+              <span>Export</span>
+            </button>
+          </div>
+        </div>
+
+        <p class="subhead">Paid expenditures with proof: paid task costs, paid standalone POs, and paid Builder bills.</p>
+
+        <div class="actual-toolbar">
+          <label class="actual-work-filter">
+            <span>Work · detailed tables</span>
+            <select class="select" id="actualWorkFilter">
+              <option value="all">All works</option>
+              <option>(Internal) BuildOne Live</option>
+              <option>Build One Dev</option>
+              <option>Villa Lake Residence</option>
+              <option>Mendoza Residence Build</option>
+              <option>Monthly Site Maintenance</option>
+              <option>Client &amp; IT Support Desk</option>
+              <option>Marketing &ndash; Contents &amp; Presentations</option>
+              <option>Taytay Warehouse Fit-out</option>
+            </select>
+          </label>
+          <div class="actual-sync">
+            <span class="actual-sync-dot" aria-hidden="true"></span>
+            Sample data snapshot <span aria-hidden="true">&middot;</span> Dec 14, 2026, 9:19 PM
+          </div>
+        </div>
+        <p class="actual-scope-note">Portfolio totals stay on All works; the work filter narrows the tables below.</p>
+
+        <section class="actual-summary" aria-label="Actual financial summary">
+          <article class="panel actual-financial">
+            <div class="actual-panel-heading">
+              <div>
+                <h2>Revenue vs projected cost</h2>
+                <span class="muted">Paid + committed</span>
+              </div>
+            </div>
+            <dl class="actual-financial-values">
+              <div>
+                <dt>Revenue</dt>
+                <dd>₱24.2M</dd>
+              </div>
+              <div>
+                <dt>Projected cost (FPF)</dt>
+                <dd>₱16.3M</dd>
+              </div>
+              <div class="actual-sensitive">
+                <dt>Gross profit <span>Owner only</span></dt>
+                <dd aria-label="Sensitive financial value hidden">₱ ••••••</dd>
+              </div>
+            </dl>
+            <div class="actual-sensitive-foot" aria-label="Sensitive cost, margin, and ROI values hidden">
+              <span>Cost <b>••••••</b></span>
+              <span>Margin <b>••••••</b></span>
+              <span>ROI <b>••••••</b></span>
+            </div>
+          </article>
+
+          <article class="panel actual-build-up">
+            <div class="actual-panel-heading">
+              <div>
+                <h2>Cost build-up</h2>
+                <span class="muted">From paid actual to projected</span>
+              </div>
+            </div>
+            <dl class="actual-ledger">
+              <div><dt>Actual cost <span>Paid with proof</span></dt><dd>₱6.7M</dd></div>
+              <div><dt>+ Committed <span>Approved tasks + open POs</span></dt><dd>₱16.0M</dd></div>
+              <div class="actual-ledger-total"><dt>= Total cost to date</dt><dd>₱22.8M</dd></div>
+              <div><dt>+ Forecast cost to complete</dt><dd>₱8.2M</dd></div>
+              <div class="actual-ledger-forecast"><dt>= Full work forecast</dt><dd>₱31.0M</dd></div>
+            </dl>
+          </article>
+        </section>
+
+        <section class="panel actual-register" aria-labelledby="actualRegisterTitle">
+          <div class="actual-register-heading">
+            <div>
+              <h2 id="actualRegisterTitle">Actual to date</h2>
+              <span class="muted">By work and category</span>
+            </div>
+            <div class="actual-month-total">
+              <span>This month <small>Sep</small></span>
+              <strong>₱1.0M</strong>
+            </div>
+          </div>
+          <div class="actual-table-scroll" tabindex="0" aria-label="Actual cost by work, scroll horizontally to see all columns">
+            <table class="table actual-work-table" aria-label="Actual cost by work and category">
+              <thead>
+                <tr>
+                  <th scope="col">Work</th>
+                  <th scope="col" class="numeric">Materials</th>
+                  <th scope="col" class="numeric">Labor</th>
+                  <th scope="col" class="numeric">Total</th>
+                  <th scope="col" class="numeric">Opening actual</th>
+                </tr>
+              </thead>
+              <tbody id="actualWorkRows"></tbody>
+              <tfoot id="actualWorkTotals"></tfoot>
+            </table>
+          </div>
+          <p class="actual-table-note">Paid actuals include proof. The monthly total and portfolio summary remain All works.</p>
+        </section>
+
+        <section class="panel actual-anomaly-panel" aria-labelledby="anomalyReviewTitle">
+          <div class="actual-anomaly-heading">
+            <div>
+              <h2 id="anomalyReviewTitle">Anomaly review</h2>
+              <p>Sample entries flagged by a simple amount and duplicate check.</p>
+            </div>
+            <span class="actual-anomaly-tag">Review before acting</span>
+          </div>
+          <div id="actualAnomalyResults" class="actual-anomaly-results" aria-live="polite"></div>
+          <p class="actual-anomaly-note">Amount flags use the category median: below 10% or above 3× the median. Repeated transaction IDs in separate categories are not treated as duplicates.</p>
+        </section>
+
+        <section class="panel cost-qa" aria-labelledby="costQaTitle">
+          <div class="cost-qa-heading">
+            <div>
+              <span class="cost-qa-eyebrow">AI COST ASSISTANT · PROTOTYPE</span>
+              <h2 id="costQaTitle">Ask about costs</h2>
+              <p>Ask about budgets, actuals, or categories and open the related record.</p>
+            </div>
+          </div>
+          <div class="cost-qa-prompts" aria-label="Suggested questions">
+            <button type="button" data-cost-question="Which work is closest to going over budget?">Which work is closest to going over budget?</button>
+            <button type="button" data-cost-question="How much have we spent so far?">How much have we spent so far?</button>
+            <button type="button" data-cost-question="Which category has the most spend?">Which category has the most spend?</button>
+          </div>
+          <form class="cost-qa-form" id="costQaForm">
+            <label class="sr-only" for="costQaInput">Ask a question about costs</label>
+            <input id="costQaInput" name="question" type="search" placeholder="Ask a question about costs…" autocomplete="off" required>
+            <button class="button" type="submit">Ask</button>
+          </form>
+          <div class="cost-qa-answer" id="costQaAnswer" hidden aria-live="polite"></div>
+          <p class="cost-qa-note">Prototype answers use sample figures and fixed examples; verify figures in the linked work record.</p>
+        </section>
+
+        <section class="panel actual-entries" aria-labelledby="actualEntriesTitle">
+          <div class="actual-entries-heading">
+            <div>
+              <h2 id="actualEntriesTitle">Latest entries</h2>
+              <span class="muted">Recent cost transactions</span>
+              <p class="actual-entry-count" id="actualEntryCount">Showing 10 sample entries of 34 total · Sep 1–30, 2026</p>
+            </div>
+            <label class="actual-period-filter">
+              <span>Time range</span>
+              <select class="select" id="actualPeriodFilter">
+                <option value="this-month" selected>This month · Sep 1–30, 2026</option>
+                <option value="all-time">All time</option>
+                <option value="today">Today</option>
+                <option value="yesterday">Yesterday</option>
+                <option value="this-week">This week</option>
+                <option value="last-week">Last week</option>
+                <option value="last-month">Last month</option>
+                <option value="last-30-days">Last 30 days</option>
+                <option value="last-90-days">Last 90 days</option>
+                <option value="this-quarter">This quarter</option>
+                <option value="this-year">This year</option>
+              </select>
+            </label>
+          </div>
+          <div class="actual-entry-controls">
+            <div class="actual-category-tabs" role="group" aria-label="Filter entries by category">
+              <button type="button" class="active" data-actual-category="all" aria-pressed="true">All</button>
+              <button type="button" data-actual-category="Materials" aria-pressed="false">Materials</button>
+              <button type="button" data-actual-category="Labor" aria-pressed="false">Labor</button>
+            </div>
+            <div class="actual-limit-tabs" role="group" aria-label="Number of entries to show">
+              <span>Show</span>
+              <button type="button" class="active" data-actual-limit="10" aria-pressed="true">10</button>
+              <button type="button" data-actual-limit="25" aria-pressed="false">25</button>
+              <button type="button" data-actual-limit="50" aria-pressed="false">50</button>
+              <button type="button" data-actual-limit="all" aria-pressed="false">All</button>
+            </div>
+          </div>
+          <p class="actual-sample-note" id="actualSampleNote" aria-live="polite">
+            Only 10 sample entries are loaded; the remaining source entries are not available in this prototype.
+          </p>
+          <div class="actual-table-scroll" tabindex="0" aria-label="Latest actual cost entries, scroll horizontally to see all columns">
+            <table class="table actual-entry-table" aria-label="Latest actual cost transactions">
+              <thead>
+                <tr>
+                  <th scope="col">TXN ID</th>
+                  <th scope="col">Date</th>
+                  <th scope="col">Description</th>
+                  <th scope="col">Work</th>
+                  <th scope="col">Category</th>
+                  <th scope="col" class="numeric">Amount</th>
+                </tr>
+              </thead>
+              <tbody id="actualEntryRows"></tbody>
+              <tfoot id="actualEntryTotals"></tfoot>
+            </table>
+          </div>
+        </section>
+
+        <p class="actual-footnote">
+          Actual (D) = paid with proof. The supplied records are prototype sample values; no live financial feed is connected.
+        </p>
+      </main>
+    </div>
+
+    <button class="issues" type="button" aria-label="Report an issue (Alt+Shift+B)" title="Report an issue (Alt+Shift+B)" onclick="toast('Report an issue')">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5z"></path></svg>
+    </button>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="sidebar.js?v=6"></script>
+    <script src="actual.js"></script>
+    <script src="cost-assistant.js"></script>
+    <script src="table-enhancements.js"></script>
+  </body>
+</html>

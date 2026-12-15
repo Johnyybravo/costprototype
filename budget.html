@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>BuildOne &middot; Budget</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="budget.css">
+    <link rel="stylesheet" href="polish.css">
+  </head>
+  <body>
+    <div class="app">
+      <div id="sidebar-root"></div>
+      <main class="main budget-page">
+        <div class="crumb">
+          <a href="index.html">Costs</a>
+          <svg class="crumb-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"></path></svg>
+          <span>Control</span>
+          <svg class="crumb-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"></path></svg>
+          <b>Budget</b>
+        </div>
+
+        <div class="heading">
+          <div class="title-group">
+            <h1>Budget</h1>
+            <span class="ownerlabel">OWNER + ADMIN</span>
+          </div>
+          <div class="heading-actions">
+            <div class="roles" role="group" aria-label="View role">
+              <button type="button" class="active" aria-pressed="true">Owner</button>
+              <button type="button" aria-pressed="false">Admin</button>
+              <button type="button" aria-pressed="false">Member</button>
+            </div>
+            <button class="button button-ghost export-button" id="budgetExport" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0L7 8m5-5 5 5M4 15v5h16v-5"></path></svg>
+              <span>Export</span>
+            </button>
+          </div>
+        </div>
+
+        <p class="subhead">Spaces &amp; task requests from Tasks &middot; Committed = approved / for-payment task costs + standalone POs &middot; Actual = paid with proof.</p>
+
+        <div class="budget-toolbar">
+          <label class="budget-work-filter">
+            <span>Work</span>
+            <select class="select" id="budgetWorkFilter">
+              <option value="all">All works</option>
+              <option>(Internal) BuildOne Live</option>
+              <option>Build One Dev</option>
+              <option>Villa Lake Residence</option>
+              <option>Mendoza Residence Build</option>
+              <option>Monthly Site Maintenance</option>
+              <option>Client &amp; IT Support Desk</option>
+              <option>Marketing &ndash; Contents &amp; Presentations</option>
+              <option>Taytay Warehouse Fit-out</option>
+            </select>
+          </label>
+          <div class="budget-toolbar-note">
+            <span class="budget-sync-dot" aria-hidden="true"></span>
+            Sample data snapshot <span aria-hidden="true">&middot;</span> Dec 14, 2026, 9:19 PM
+          </div>
+        </div>
+
+        <section class="budget-summary" aria-label="Budget overview">
+          <article class="panel budget-financial">
+            <div class="budget-panel-heading">
+              <div>
+                <h2>Budget</h2>
+                <span class="muted">Spaces + approved VOs</span>
+              </div>
+            </div>
+            <dl class="budget-financial-values">
+              <div>
+                <dt>Budgeted revenue</dt>
+                <dd>₱24.2M</dd>
+              </div>
+              <div>
+                <dt>Budgeted cost</dt>
+                <dd>₱19.8M</dd>
+              </div>
+              <div class="budget-sensitive">
+                <dt>Gross profit <span>Owner only</span></dt>
+                <dd aria-label="Sensitive financial value hidden">₱ ••••••</dd>
+              </div>
+            </dl>
+            <div class="budget-sensitive-foot" aria-label="Sensitive cost, margin, and ROI values hidden">
+              <span>Cost <b>••••••</b></span>
+              <span>Margin <b>••••••</b></span>
+              <span>ROI <b>••••••</b></span>
+            </div>
+          </article>
+
+          <article class="panel budget-spend">
+            <div class="budget-panel-heading">
+              <div>
+                <h2>Spend</h2>
+                <span class="muted">Budget consumption</span>
+              </div>
+              <span class="budget-use-pill">64% used</span>
+            </div>
+            <div class="budget-spend-total">
+              <span>Total cost to date <small>Committed + paid</small></span>
+              <strong>₱22.8M</strong>
+            </div>
+            <div class="budget-progress" role="progressbar" aria-label="Budget used" aria-valuemin="0" aria-valuemax="100" aria-valuenow="64">
+              <span></span>
+            </div>
+            <div class="budget-spend-bottom">
+              <div><span>Remaining budget</span><strong>₱12.9M</strong></div>
+              <div><span>Projected</span><strong>87% <small>of budget</small></strong></div>
+            </div>
+          </article>
+        </section>
+
+        <section class="panel budget-risk-summary" aria-labelledby="budgetRiskTitle">
+          <div class="budget-risk-heading">
+            <div>
+              <h2 id="budgetRiskTitle">AI cost-risk summary</h2>
+              <p class="muted">Portfolio-wide sample data · Review projected costs and their main drivers.</p>
+            </div>
+            <span class="budget-risk-label">AI-generated, please review</span>
+          </div>
+          <div class="budget-risk-grid" id="budgetRiskCards"></div>
+        </section>
+
+        <section class="panel budget-accuracy-panel" aria-labelledby="budgetAccuracyTitle">
+          <div class="budget-accuracy-heading">
+            <div>
+              <h2 id="budgetAccuracyTitle">Forecast accuracy over time</h2>
+              <p class="muted">Compare saved forecast snapshots with the final actual cost.</p>
+            </div>
+            <span class="budget-accuracy-sample">Illustrative sample data</span>
+          </div>
+          <div class="budget-accuracy-summary" id="budgetAccuracySummary" aria-live="polite"></div>
+          <div class="budget-accuracy-chart-scroll" tabindex="0" aria-label="Forecast history chart; scroll horizontally if needed">
+            <svg class="budget-accuracy-chart" id="budgetAccuracyChart" role="img" aria-label="Forecast snapshots compared with final actual cost"></svg>
+          </div>
+          <div class="budget-accuracy-legend" aria-label="Chart legend"><span><i class="is-forecast"></i>Forecast at snapshot</span><span><i class="is-actual"></i>Final actual</span></div>
+          <p class="budget-accuracy-note">Sample history only. Snapshot points represent forecasts at 90, 60, 30, and 0 days before closeout.</p>
+        </section>
+
+        <section class="panel budget-register" aria-labelledby="budgetRegisterTitle">
+          <div class="budget-register-head">
+            <div>
+              <h2 id="budgetRegisterTitle">Budget register</h2>
+              <span class="muted" id="budgetWorkCount">8 works</span>
+            </div>
+            <div class="budget-view-toggle" role="group" aria-label="Budget display">
+              <button type="button" class="active" data-budget-view="table" aria-pressed="true">Table</button>
+              <button type="button" data-budget-view="cards" aria-pressed="false">Cards</button>
+            </div>
+          </div>
+          <div class="budget-status-tabs" role="group" aria-label="Filter works by budget status">
+            <button type="button" class="active" data-budget-status="all" aria-pressed="true">All <span>8</span></button>
+            <button type="button" data-budget-status="On Budget" aria-pressed="false">On Budget <span>5</span></button>
+            <button type="button" data-budget-status="Near Budget" aria-pressed="false">Near <span>2</span></button>
+            <button type="button" data-budget-status="Over Budget" aria-pressed="false">Over <span>1</span></button>
+          </div>
+
+          <div class="budget-table-scroll" id="budgetTableView" tabindex="0" aria-label="Budget register table, scroll horizontally to see all columns">
+            <table class="table budget-table" aria-label="Budget by work">
+              <thead>
+                <tr>
+                  <th scope="col">Work / space</th>
+                  <th scope="col" class="numeric">Budgeted cost</th>
+                  <th scope="col" class="numeric">Committed</th>
+                  <th scope="col" class="numeric">Actual (paid)</th>
+                  <th scope="col" class="numeric">Cost to date</th>
+                  <th scope="col" class="numeric">Remaining</th>
+                  <th scope="col">Used vs Gantt</th>
+                  <th scope="col" class="numeric">Forecast cost</th>
+                  <th scope="col" class="numeric">Surplus / (shortage)</th>
+                  <th scope="col" class="numeric">Full work forecast</th>
+                  <th scope="col" class="numeric">FPF %</th>
+                  <th scope="col">Status</th>
+                </tr>
+              </thead>
+              <tbody id="budgetRows"></tbody>
+              <tfoot id="budgetTotals"></tfoot>
+            </table>
+          </div>
+          <div class="budget-cards" id="budgetCards" hidden></div>
+          <p class="budget-register-note">
+            Used vs Gantt compares cost burn with physical accomplishment; a warning means spend is more than 15 points ahead.
+            Select a committed amount to inspect the available task-cost sample.
+          </p>
+        </section>
+
+        <section class="panel task-costs" id="taskCosts" aria-labelledby="taskCostsTitle">
+          <div class="task-costs-heading">
+            <div>
+              <h2 id="taskCostsTitle" tabindex="-1">Task Costs <span class="task-live-tag">Sample snapshot · Dec 14, 2026</span></h2>
+              <p class="muted" id="taskCount">Showing 10 sample lines of 214 total</p>
+            </div>
+            <label class="task-work-filter">
+              <span>Work</span>
+              <select class="select" id="taskWorkFilter">
+                <option value="all">All works</option>
+                <option>(Internal) BuildOne Live</option>
+                <option>Build One Dev</option>
+                <option>Villa Lake Residence</option>
+                <option>Mendoza Residence Build</option>
+                <option>Monthly Site Maintenance</option>
+                <option>Client &amp; IT Support Desk</option>
+                <option>Marketing &ndash; Contents &amp; Presentations</option>
+                <option>Taytay Warehouse Fit-out</option>
+              </select>
+            </label>
+          </div>
+          <div class="task-status-tabs" role="group" aria-label="Filter task costs by status">
+            <button type="button" class="active" data-task-status="all" aria-pressed="true">All <span>214</span></button>
+            <button type="button" data-task-status="Pending" aria-pressed="false">Pending <span>68</span></button>
+            <button type="button" data-task-status="Returned" aria-pressed="false">Returned <span>0</span></button>
+            <button type="button" data-task-status="Committed" aria-pressed="false">Committed <span>90</span></button>
+            <button type="button" data-task-status="Paid" aria-pressed="false">Paid (Actual) <span>56</span></button>
+          </div>
+          <p class="task-filter-note" id="taskFilterNote" aria-live="polite">
+            Approved / for-payment costs become committed; payment with proof becomes actual. Only the first 10 sample lines are included here.
+          </p>
+          <div class="task-table-scroll" tabindex="0" aria-label="Task cost lines, scroll horizontally to see all columns">
+            <table class="table task-table" aria-label="Task cost lines from Tasks">
+              <thead>
+                <tr>
+                  <th scope="col">TXN / task</th>
+                  <th scope="col">Work / space</th>
+                  <th scope="col" class="numeric">Material</th>
+                  <th scope="col" class="numeric">Labor</th>
+                  <th scope="col" class="numeric">Total</th>
+                  <th scope="col">Approval route</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Actions / proof</th>
+                </tr>
+              </thead>
+              <tbody id="taskRows"></tbody>
+              <tfoot id="taskTotals"></tfoot>
+            </table>
+          </div>
+        </section>
+
+        <p class="budget-footnote">
+          Committed (C) = approved / for-payment task costs + open standalone POs.
+          Actual (D) = paid with proof. Figures shown are prototype sample values.
+        </p>
+      </main>
+    </div>
+
+    <div class="budget-ai-overlay" id="budgetForecastPanel" hidden>
+      <section class="budget-ai-panel" role="dialog" aria-modal="true" aria-labelledby="forecastPanelTitle">
+        <header class="budget-ai-header">
+          <div><span class="budget-ai-eyebrow">Forecast explanation</span><h2 id="forecastPanelTitle">Work forecast</h2></div>
+          <button class="budget-ai-close" type="button" data-forecast-close aria-label="Close forecast explanation">×</button>
+        </header>
+        <div class="budget-ai-content" id="forecastPanelContent"></div>
+        <footer class="budget-ai-footer"><button class="button budget-ai-reset" type="button" data-forecast-reset>Reset to official forecast</button></footer>
+      </section>
+    </div>
+
+    <button class="issues" type="button" aria-label="Report an issue (Alt+Shift+B)" title="Report an issue (Alt+Shift+B)" onclick="toast('Report an issue')">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5z"></path></svg>
+    </button>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="sidebar.js?v=6"></script>
+    <script src="budget.js"></script>
+    <script src="table-enhancements.js"></script>
+  </body>
+</html>

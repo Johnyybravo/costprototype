@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>BuildOne &middot; Contract Billing</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="contract-billing.css">
+    <link rel="stylesheet" href="polish.css">
+  </head>
+  <body>
+    <div class="app">
+      <div id="sidebar-root"></div>
+      <main class="main contract-page billing-page">
+        <div class="crumb">
+          <a href="index.html">Costs</a>
+          <svg class="crumb-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"></path></svg>
+          <span>Contract</span>
+          <svg class="crumb-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"></path></svg>
+          <b>Billing</b>
+        </div>
+
+        <div class="heading">
+          <div class="title-group">
+            <h1>Billing</h1>
+            <span class="ownerlabel">OWNER + ADMIN</span>
+          </div>
+          <div class="heading-actions">
+            <div class="roles" role="group" aria-label="View role">
+              <button type="button" class="active" aria-pressed="true">Owner</button>
+              <button type="button" aria-pressed="false">Admin</button>
+              <button type="button" aria-pressed="false">Member</button>
+            </div>
+          </div>
+        </div>
+        <p class="subhead">Costs-owned client billing: Downpayment, Certified Progress (pro-rata DP recoupment, Retention, VAT &amp; BIR 2307 EWT), and Retention Release.</p>
+        <p class="data-snapshot-note">Sample data snapshot &middot; Dec 14, 2026, 9:19 PM</p>
+
+        <div class="contract-toolbar billing-toolbar">
+          <label class="contract-work-filter">
+            <span>Work:</span>
+            <select class="select" id="billingWorkFilter">
+              <option value="all">All works</option>
+              <option>(Internal) BuildOne Live</option>
+              <option>Build One Dev</option>
+              <option>Villa Lake Residence</option>
+              <option>Mendoza Residence Build</option>
+              <option>Monthly Site Maintenance</option>
+              <option>Client &amp; IT Support Desk</option>
+              <option>Marketing &ndash; Contents &amp; Presentations</option>
+              <option>Taytay Warehouse Fit-out</option>
+            </select>
+          </label>
+          <div class="contract-actions">
+            <button class="button contract-primary" id="newBilling" type="button">
+              <span aria-hidden="true">+</span> New billing
+            </button>
+          </div>
+        </div>
+
+        <section class="panel billing-metrics" aria-label="Billing summary">
+          <article class="billing-metric">
+            <span>Revised contract</span>
+            <strong>₱24.2M</strong>
+            <small>3 contracts</small>
+          </article>
+          <article class="billing-metric">
+            <span>Net billed</span>
+            <strong>₱13.2M</strong>
+            <small>Gross progress ₱9.5M</small>
+          </article>
+          <article class="billing-metric">
+            <span>Cash collected</span>
+            <strong>₱11.0M</strong>
+            <small>+ ₱131.2K BIR 2307</small>
+          </article>
+          <article class="billing-metric">
+            <span>Collectibles</span>
+            <strong>₱2.1M</strong>
+            <small>Net bill − cash − 2307</small>
+          </article>
+          <article class="billing-metric">
+            <span>Retention held</span>
+            <strong>₱949.5K</strong>
+            <small>Releasable at closeout</small>
+          </article>
+          <article class="billing-metric">
+            <span>Unbilled contract</span>
+            <strong>₱14.7M</strong>
+            <small>Remaining work value</small>
+          </article>
+        </section>
+
+        <section class="panel billing-register" aria-labelledby="billingRegisterTitle">
+          <div class="panelhead billing-register-heading">
+            <div>
+              <h2 id="billingRegisterTitle">Billings</h2>
+              <div class="muted" id="billingCount" aria-live="polite">10 documents</div>
+            </div>
+          </div>
+          <div class="billing-status-tabs" role="group" aria-label="Filter billings by status">
+            <button type="button" class="active" data-billing-status="all" aria-pressed="true">All <span>10</span></button>
+            <button type="button" data-billing-status="Draft" aria-pressed="false">Draft <span>2</span></button>
+            <button type="button" data-billing-status="For approval" aria-pressed="false">For approval <span>0</span></button>
+            <button type="button" data-billing-status="Issued" aria-pressed="false">Issued <span>2</span></button>
+            <button type="button" data-billing-status="Partially paid" aria-pressed="false">Partially paid <span>0</span></button>
+            <button type="button" data-billing-status="Paid" aria-pressed="false">Paid <span>6</span></button>
+            <button type="button" data-billing-status="Void" aria-pressed="false">Void <span>0</span></button>
+          </div>
+          <div class="billing-table-scroll">
+            <table class="table billing-table" aria-label="Billing documents">
+              <thead>
+                <tr>
+                  <th scope="col">Billing</th>
+                  <th scope="col">Work</th>
+                  <th scope="col">Type &amp; breakdown</th>
+                  <th scope="col" class="numeric">Net bill</th>
+                  <th scope="col" class="numeric">Settled (Cash + 2307)</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Action</th>
+                </tr>
+              </thead>
+              <tbody id="billingRows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <div class="billing-bottom-grid">
+          <section class="panel billing-statement" aria-labelledby="billingStatementTitle">
+            <div class="billing-panel-heading">
+              <div>
+                <h2 id="billingStatementTitle">Billing statement</h2>
+                <span class="muted">All works</span>
+              </div>
+            </div>
+            <dl class="billing-ledger">
+              <div><dt>Downpayment</dt><dd>₱5.4M</dd></div>
+              <div><dt>Gross progress billings</dt><dd>₱9.5M</dd></div>
+              <div><dt>Less: DP recoupment (pro-rata)</dt><dd>(₱2.2M)</dd></div>
+              <div><dt>Less: Retention held (receivable)</dt><dd>(₱949.5K)</dd></div>
+              <div class="billing-ledger-total"><dt>Total net billed (incl. VAT)</dt><dd>₱13.2M</dd></div>
+              <div><dt>Less: Cash collected</dt><dd>(₱11.0M)</dd></div>
+              <div><dt>Less: BIR 2307 (EWT credits)</dt><dd>(₱131.2K)</dd></div>
+              <div class="billing-ledger-balance"><dt>Balance (collectibles)</dt><dd>₱2.1M</dd></div>
+            </dl>
+          </section>
+
+          <section class="panel billing-contract-summary" aria-labelledby="billingContractTitle">
+            <div class="billing-panel-heading">
+              <div>
+                <h2 id="billingContractTitle">Contract &amp; Retention</h2>
+                <span class="muted">All works</span>
+              </div>
+            </div>
+            <dl class="billing-ledger">
+              <div><dt>Revised contract</dt><dd>₱24.2M</dd></div>
+              <div><dt>Less: Gross progress billed</dt><dd>(₱9.5M)</dd></div>
+              <div class="billing-ledger-total"><dt>Unbilled contract balance</dt><dd>₱14.7M</dd></div>
+              <div class="billing-retention">
+                <dt>
+                  Retention receivable
+                  <span class="secondary">Released at closeout</span>
+                </dt>
+                <dd>₱949.5K</dd>
+              </div>
+            </dl>
+            <p class="billing-vat-note">All amounts are VAT-exclusive. Subject to 12% VAT.</p>
+          </section>
+        </div>
+
+        <section class="billing-cost-snapshot" aria-label="August 2026 cost snapshot">
+          <div><strong>Aug 2026</strong><span>Budget <b>₱2.9M</b></span></div>
+          <div><span>Actual <b>₱943.8K</b></span><span>Variance <b class="billing-positive">+66.9%</b></span></div>
+        </section>
+      </main>
+    </div>
+
+    <div class="billing-ai-overlay" id="billingReadinessPanel" hidden>
+      <section class="billing-ai-panel" role="dialog" aria-modal="true" aria-labelledby="billingReadinessTitle">
+        <header class="billing-ai-panel-header">
+          <div><span class="billing-ai-eyebrow">Billing readiness</span><h2 id="billingReadinessTitle" data-readiness-title>Readiness check</h2></div>
+          <button class="billing-ai-close" type="button" data-readiness-close aria-label="Close readiness check">×</button>
+        </header>
+        <div class="billing-ai-panel-content" id="billingReadinessContent"></div>
+        <footer class="billing-ai-panel-footer">
+          <button class="button contract-primary" type="button" data-readiness-proceed>Proceed to Issue</button>
+          <button class="button billing-ai-back" type="button" data-readiness-close>Go back and edit</button>
+        </footer>
+      </section>
+    </div>
+
+    <button class="issues" type="button" aria-label="Report an issue (Alt+Shift+B)" title="Report an issue (Alt+Shift+B)" onclick="toast('Report an issue')">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5z"></path></svg>
+    </button>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="sidebar.js?v=6"></script>
+    <script src="contract-billing.js"></script>
+    <script src="table-enhancements.js"></script>
+  </body>
+</html>

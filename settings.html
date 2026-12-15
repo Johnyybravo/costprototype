@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>BuildOne &middot; Costs Settings</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="settings.css">
+    <link rel="stylesheet" href="polish.css">
+  </head>
+  <body>
+    <div class="app">
+      <div id="sidebar-root"></div>
+      <main class="main settings-page" data-role="Owner">
+        <div class="crumb">
+          <a href="index.html">Costs</a>
+          <svg class="crumb-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"></path></svg>
+          <b>Settings</b>
+        </div>
+
+        <div class="heading">
+          <div class="title-group">
+            <h1>Settings</h1>
+            <span class="ownerlabel">OWNER EDITS</span>
+          </div>
+          <div class="heading-actions">
+            <div class="roles" role="group" aria-label="Preview role">
+              <button type="button" class="active" data-settings-role="Owner" aria-pressed="true">Owner</button>
+              <button type="button" data-settings-role="Admin" aria-pressed="false">Admin</button>
+              <button type="button" data-settings-role="Member" aria-pressed="false">Member</button>
+            </div>
+            <button class="button settings-save" type="submit" form="settingsForm">Save changes</button>
+          </div>
+        </div>
+        <p class="subhead">Role visibility, approval flows (read-only summary), and cost structure for the Costs module.</p>
+
+        <form id="settingsForm">
+          <div class="settings-toolbar">
+            <label class="settings-work-filter" for="settingsWorkFilter">
+              <span>Work</span>
+              <select class="select" id="settingsWorkFilter">
+                <option value="all">All works</option>
+                <option>(Internal) BuildOne Live</option>
+                <option>Build One Dev</option>
+                <option>Villa Lake Residence</option>
+                <option>Mendoza Residence Build</option>
+                <option>Monthly Site Maintenance</option>
+                <option>Client &amp; IT Support Desk</option>
+                <option>Marketing &ndash; Contents &amp; Presentations</option>
+                <option>Taytay Warehouse Fit-out</option>
+              </select>
+            </label>
+            <span class="settings-owner-note">Owner edits settings</span>
+          </div>
+
+          <section class="panel settings-panel" aria-labelledby="costStatusTitle">
+            <div class="settings-panel-heading">
+              <div>
+                <h2 id="costStatusTitle">Cost status</h2>
+                <p class="muted">Budget thresholds · Full work forecast ÷ budget</p>
+              </div>
+            </div>
+            <div class="settings-threshold-visual" role="img" aria-label="On Budget is below 90 percent; Near Budget is from 90 to 100 percent; Over Budget is above 100 percent.">
+              <div class="settings-threshold-track">
+                <span class="settings-threshold-on"></span>
+                <span class="settings-threshold-near"></span>
+                <span class="settings-threshold-over"></span>
+              </div>
+              <div class="settings-threshold-scale">
+                <span>0%</span><span>90%</span><span>100%</span><span>FPF ÷ Budget</span>
+              </div>
+            </div>
+            <div class="settings-thresholds">
+              <label class="settings-threshold-field">
+                <span class="settings-status settings-status-on">On Budget</span>
+                <span class="settings-field-help">Full work forecast below the near-budget threshold.</span>
+                <span class="settings-input-wrap">
+                  <span class="settings-input-prefix">&lt;</span>
+                  <input id="nearBudgetThreshold" name="nearBudgetThreshold" type="number" min="0" max="999" step="1" value="90" required aria-label="On Budget threshold percentage">
+                  <span class="settings-input-suffix">%</span>
+                </span>
+              </label>
+              <label class="settings-threshold-field">
+                <span class="settings-status settings-status-near">Near Budget</span>
+                <span class="settings-field-help">Flag works approaching their budget.</span>
+                <span class="settings-input-wrap">
+                  <input id="overBudgetThreshold" name="overBudgetThreshold" type="number" min="0" max="999" step="1" value="100" required aria-label="Over Budget threshold percentage">
+                  <span class="settings-input-suffix">%</span>
+                </span>
+              </label>
+              <div class="settings-threshold-field">
+                <span class="settings-status settings-status-over">Over Budget</span>
+                <span class="settings-field-help">Full work forecast exceeds the budget. A shortage alert goes to the Toolbox.</span>
+                <span class="settings-input-wrap settings-threshold-readonly">
+                  <span class="settings-input-prefix">&gt;</span>
+                  <output id="overBudgetReadout" for="overBudgetThreshold">100</output>
+                  <span class="settings-input-suffix">%</span>
+                </span>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel settings-panel" aria-labelledby="dataSourcesTitle">
+            <div class="settings-panel-heading">
+              <div>
+                <h2 id="dataSourcesTitle">Data sources</h2>
+                <p class="muted">Where each number comes from</p>
+              </div>
+              <a class="settings-text-link" href="https://b1toolsprototype.netlify.app/costs_module_v4/#flow" target="_blank" rel="noopener noreferrer">See flow <span aria-hidden="true">→</span></a>
+            </div>
+            <dl class="settings-source-list">
+              <div class="settings-source">
+                <dt>Contract &amp; Change Orders</dt>
+                <dd>Base contract seeded from work registry; Billable VOs and Internal Rework are recorded here.</dd>
+                <span class="settings-source-tag">Costs</span>
+              </div>
+              <div class="settings-source">
+                <dt>Budgeted cost (B)</dt>
+                <dd>Sum of space cost controls and Billable VOs. Owner edits budget and forecast here.</dd>
+                <span class="settings-source-tag">Tasks + Costs</span>
+              </div>
+              <div class="settings-source">
+                <dt>Committed cost (C)</dt>
+                <dd>Approved and For-Payment task costs plus open standalone POs. Linked POs and TXNs never double-count.</dd>
+                <span class="settings-source-tag">Tasks ↔ Costs</span>
+              </div>
+              <div class="settings-source">
+                <dt>Actual cost (D)</dt>
+                <dd>Paid costs with proof only: paid task costs, paid standalone POs, and paid Builder bills.</dd>
+                <span class="settings-source-tag">Tasks ↔ Costs</span>
+              </div>
+              <div class="settings-source">
+                <dt>Accomplishment %</dt>
+                <dd>Work Gantt (cost-weighted) as billing reference; Owner/Admin enters Client-Certified % on each bill.</dd>
+                <span class="settings-source-tag">Tasks › Gantt</span>
+              </div>
+              <div class="settings-source">
+                <dt>Forecast cost (H)</dt>
+                <dd>Defaults to Pending/Returned task costs plus Unbillable Rework; Owner can override on reforecast.</dd>
+                <span class="settings-source-tag">Costs</span>
+              </div>
+            </dl>
+          </section>
+
+          <section class="panel settings-panel settings-visibility" aria-labelledby="visibilityTitle">
+            <div class="settings-panel-heading">
+              <div>
+                <h2 id="visibilityTitle">Visibility</h2>
+                <p class="muted">Who can see what · Owner edits</p>
+              </div>
+            </div>
+            <p class="settings-unset-note">Role grants were not provided, so cells are shown as unset.</p>
+            <div class="settings-table-scroll" tabindex="0" aria-label="Role visibility table, scroll horizontally to see all columns">
+              <table class="table settings-visibility-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Field</th>
+                    <th scope="col" data-role-column="Owner">Owner</th>
+                    <th scope="col" data-role-column="Admin">Admin</th>
+                    <th scope="col" data-role-column="Member">Member</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">Contract overview (Owner ↔ client negotiation)</th><td aria-label="Owner access not specified">—</td><td aria-label="Admin access not specified">—</td><td aria-label="Member access not specified">—</td></tr>
+                  <tr><th scope="row">Contract price / revenue</th><td aria-label="Owner access not specified">—</td><td aria-label="Admin access not specified">—</td><td aria-label="Member access not specified">—</td></tr>
+                  <tr><th scope="row">Contract cost (internal)</th><td aria-label="Owner access not specified">—</td><td aria-label="Admin access not specified">—</td><td aria-label="Member access not specified">—</td></tr>
+                  <tr><th scope="row">Gross profit &amp; ROI (all tracks)</th><td aria-label="Owner access not specified">—</td><td aria-label="Admin access not specified">—</td><td aria-label="Member access not specified">—</td></tr>
+                  <tr><th scope="row">Edit budget &amp; forecast (Owner only)</th><td aria-label="Owner access not specified">—</td><td aria-label="Admin access not specified">—</td><td aria-label="Member access not specified">—</td></tr>
+                  <tr><th scope="row">Create billings &amp; record collections</th><td aria-label="Owner access not specified">—</td><td aria-label="Admin access not specified">—</td><td aria-label="Member access not specified">—</td></tr>
+                  <tr><th scope="row">Approve billings</th><td aria-label="Owner access not specified">—</td><td aria-label="Admin access not specified">—</td><td aria-label="Member access not specified">—</td></tr>
+                  <tr><th scope="row">Budget, actual &amp; variance (costs)</th><td aria-label="Owner access not specified">—</td><td aria-label="Admin access not specified">—</td><td aria-label="Member access not specified">—</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <label class="settings-mask-toggle">
+              <input id="maskSensitiveFigures" name="maskSensitiveFigures" type="checkbox" checked>
+              <span>
+                <strong>Mask sensitive figures by default</strong>
+                <small>Contract cost and gross profit show as ₱ •••••• until revealed with the eye icon.</small>
+              </span>
+            </label>
+          </section>
+
+          <section class="panel settings-panel" aria-labelledby="forecastTitle">
+            <div class="settings-panel-heading">
+              <div>
+                <h2 id="forecastTitle">Forecast &amp; billing</h2>
+                <p class="muted">Defaults · Each work can override reforecast frequency in Edit</p>
+              </div>
+            </div>
+            <div class="settings-defaults-grid">
+              <label class="settings-field">
+                <span>Default reforecast frequency</span>
+                <select class="select" id="reforecastFrequency" name="reforecastFrequency">
+                  <option value="" selected>Select frequency</option>
+                  <option>Weekly</option>
+                  <option>Daily</option>
+                  <option>Monthly</option>
+                  <option>Custom</option>
+                </select>
+              </label>
+              <label class="settings-field settings-field-percentage">
+                <span>Default downpayment</span>
+                <small>Pre-filled on a new downpayment billing (and pro-rata DP recoupment rate).</small>
+                <span class="settings-input-wrap">
+                  <input id="defaultDownpayment" name="defaultDownpayment" type="number" min="0" max="100" step="0.1" inputmode="decimal" aria-label="Default downpayment percentage">
+                  <span class="settings-input-suffix">%</span>
+                </span>
+              </label>
+              <label class="settings-field settings-field-percentage">
+                <span>Default retention holdback</span>
+                <small>Withheld from each progress billing until closeout / warranty release.</small>
+                <span class="settings-input-wrap">
+                  <input id="defaultRetention" name="defaultRetention" type="number" min="0" max="100" step="0.1" inputmode="decimal" aria-label="Default retention holdback percentage">
+                  <span class="settings-input-suffix">%</span>
+                </span>
+              </label>
+              <label class="settings-field settings-field-percentage">
+                <span>Default EWT (BIR Form 2307)</span>
+                <small>Expanded withholding tax deducted by clients on construction progress bills.</small>
+                <span class="settings-input-wrap">
+                  <input id="defaultEwt" name="defaultEwt" type="number" min="0" max="100" step="0.1" inputmode="decimal" aria-label="Default EWT percentage">
+                  <span class="settings-input-suffix">%</span>
+                </span>
+              </label>
+              <label class="settings-field">
+                <span>Billing VAT mode</span>
+                <small>Applies 12% VAT when VAT-exclusive and prints the VAT note on every statement.</small>
+                <select class="select" id="billingVatMode" name="billingVatMode">
+                  <option value="" selected>Select VAT mode</option>
+                  <option>VAT-exclusive</option>
+                  <option>VAT-inclusive</option>
+                  <option>Non-VAT</option>
+                </select>
+              </label>
+              <fieldset class="settings-field settings-currency-field">
+                <legend>Currency</legend>
+                <small>Used across the Costs module and exports.</small>
+                <div class="settings-choice-group">
+                  <label><input type="radio" name="currency" value="PHP" checked><span>PHP (₱)</span></label>
+                  <label><input type="radio" name="currency" value="USD"><span>USD ($)</span></label>
+                </div>
+              </fieldset>
+            </div>
+          </section>
+
+          <section class="panel settings-panel" aria-labelledby="categoriesTitle">
+            <div class="settings-panel-heading">
+              <div>
+                <h2 id="categoriesTitle">Expense Categories</h2>
+                <p class="muted">Cost classification</p>
+              </div>
+            </div>
+            <div class="settings-category-layout">
+              <div>
+                <div class="settings-category-list" id="settingsCategoryList" aria-live="polite">
+                  <span class="settings-category settings-category-default">Materials <small>Default</small></span>
+                  <span class="settings-category settings-category-default">Labor <small>Default</small></span>
+                </div>
+                <p class="settings-field-help">Default categories cannot be removed. Custom categories apply to new entries.</p>
+              </div>
+              <div class="settings-add-category">
+                <label class="settings-field" for="newCategory">
+                  <span>Add a category</span>
+                  <input class="settings-text-input" id="newCategory" type="text" maxlength="40" autocomplete="off" placeholder="e.g. Equipment">
+                </label>
+                <button class="button button-ghost settings-add-button" id="addCategory" type="button">Add</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel settings-panel settings-approvals" aria-labelledby="approvalFlowsTitle">
+            <div class="settings-panel-heading settings-approval-heading">
+              <div>
+                <h2 id="approvalFlowsTitle">Approval flows</h2>
+                <p class="muted">Who approves a cost, by Work · Set in Settings module</p>
+              </div>
+            </div>
+            <p class="settings-approval-copy">
+              The approval sequence is built once in <strong>Settings › Approval flows</strong>; each Work picks a flow (by department) in its Work Settings (Tasks → Work → Settings).
+              A cost goes through every step whose threshold it reaches, in order, and the final approver (★, usually the CFO) always signs last.
+              This page only shows the result.
+            </p>
+            <div class="settings-table-scroll" tabindex="0" aria-label="Approval flow table, scroll horizontally to see all columns">
+              <table class="table settings-approval-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Work</th>
+                    <th scope="col">Department</th>
+                    <th scope="col">Flow</th>
+                    <th scope="col">Route and thresholds</th>
+                    <th scope="col">Final approver</th>
+                    <th scope="col">Route for ₱</th>
+                  </tr>
+                </thead>
+                <tbody id="settingsApprovalRows">
+                  <tr data-work="(Internal) BuildOne Live"><th scope="row">(Internal) BuildOne Live</th><td>Operations</td><td>Operations spend</td><td>Head (any amount) → Project Manager (≥ ₱100K) → Operations Director (≥ ₱200K) → CFO (final · always)</td><td><strong>Jozar Rios</strong><small>CFO · commits cost (Pending → Committed)</small></td><td>Head → CFO ★</td></tr>
+                  <tr data-work="Build One Dev"><th scope="row">Build One Dev</th><td>Operations</td><td>Operations spend</td><td>Head (any amount) → Project Manager (≥ ₱100K) → Operations Director (≥ ₱200K) → CFO (final · always)</td><td><strong>Jozar Rios</strong><small>CFO · commits cost (Pending → Committed)</small></td><td>Head → CFO ★</td></tr>
+                  <tr data-work="Villa Lake Residence"><th scope="row">Villa Lake Residence</th><td>Operations</td><td>Operations spend</td><td>Head (any amount) → Project Manager (≥ ₱100K) → Operations Director (≥ ₱200K) → CFO (final · always)</td><td><strong>Jozar Rios</strong><small>CFO · commits cost (Pending → Committed)</small></td><td>Head → CFO ★</td></tr>
+                  <tr data-work="Mendoza Residence Build"><th scope="row">Mendoza Residence Build</th><td>Operations</td><td>Operations spend</td><td>Head (any amount) → Project Manager (≥ ₱100K) → Operations Director (≥ ₱200K) → CFO (final · always)</td><td><strong>Jozar Rios</strong><small>CFO · commits cost (Pending → Committed)</small></td><td>Head → CFO ★</td></tr>
+                  <tr data-work="Monthly Site Maintenance"><th scope="row">Monthly Site Maintenance</th><td>Operations</td><td>Operations spend</td><td>Head (any amount) → Project Manager (≥ ₱100K) → Operations Director (≥ ₱200K) → CFO (final · always)</td><td><strong>Jozar Rios</strong><small>CFO · commits cost (Pending → Committed)</small></td><td>Head → CFO ★</td></tr>
+                  <tr data-work="Client &amp; IT Support Desk"><th scope="row">Client &amp; IT Support Desk</th><td>Operations</td><td>Operations spend</td><td>Head (any amount) → Project Manager (≥ ₱100K) → Operations Director (≥ ₱200K) → CFO (final · always)</td><td><strong>Jozar Rios</strong><small>CFO · commits cost (Pending → Committed)</small></td><td>Head → CFO ★</td></tr>
+                  <tr data-work="Marketing – Contents &amp; Presentations"><th scope="row">Marketing – Contents &amp; Presentations</th><td>Operations</td><td>Operations spend</td><td>Head (any amount) → Project Manager (≥ ₱100K) → Operations Director (≥ ₱200K) → CFO (final · always)</td><td><strong>Jozar Rios</strong><small>CFO · commits cost (Pending → Committed)</small></td><td>Head → CFO ★</td></tr>
+                  <tr data-work="Taytay Warehouse Fit-out"><th scope="row">Taytay Warehouse Fit-out</th><td>Operations</td><td>Operations spend</td><td>Head (any amount) → Project Manager (≥ ₱100K) → Operations Director (≥ ₱200K) → CFO (final · always)</td><td><strong>Jozar Rios</strong><small>CFO · commits cost (Pending → Committed)</small></td><td>Head → CFO ★</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <a class="settings-flow-link" href="https://b1toolsprototype.netlify.app/Settings_Module/index.html#flows" target="_blank" rel="noopener noreferrer">Manage approval flows in Settings <span aria-hidden="true">→</span></a>
+            <p class="settings-approval-footnote">Work owners choose the flow in Tasks → Work → Settings.</p>
+          </section>
+        </form>
+
+        <p class="settings-footnote">Settings are stored in this browser for the Costs prototype; this page is not connected to a live configuration service.</p>
+      </main>
+    </div>
+
+    <button class="issues" type="button" aria-label="Report an issue (Alt+Shift+B)" title="Report an issue (Alt+Shift+B)" onclick="toast('Report an issue')">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5z"></path></svg>
+    </button>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="sidebar.js?v=6"></script>
+    <script src="settings.js"></script>
+  </body>
+</html>

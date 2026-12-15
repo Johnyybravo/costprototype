@@ -1,0 +1,9 @@
+{
+  "name": "buildone-costs-overview",
+  "version": "1.0.0",
+  "private": true,
+  "description": "BuildOne costs overview prototype",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
